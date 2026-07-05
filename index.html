@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 ACA Subsidy Calculator — Am I Overpaying? | TheInsurance.Guide</title>
+<meta name="description" content="Free 2026 ACA premium tax credit (subsidy) calculator. Estimate your expected contribution and Marketplace subsidy using the official 2026 IRS applicable-percentage table and 2025 federal poverty guidelines." />
+<meta name="theme-color" content="#0e7c86" />
+<link rel="canonical" href="https://spotclips.github.io/aca-subsidy-calculator/" />
+<meta property="og:title" content="2026 ACA Subsidy Calculator — Am I Overpaying?" />
+<meta property="og:description" content="Estimate your 2026 ACA premium tax credit with official IRS figures. Free, no sign-up." />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --teal:#0e7c86; --teal-dk:#0a5b63; --ink:#0f1e2e; --slate:#41556b;
+    --mist:#7d8da5; --line:#dbe4ea; --bg:#f4f8f9; --card:#ffffff;
+    --good:#0f9d6f; --warn:#c2571a; --bad:#c0392b; --accent:#f0b429;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal-dk)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  header.site{background:linear-gradient(135deg,var(--teal),var(--teal-dk));color:#fff;padding:22px 0}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:18px;letter-spacing:.2px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:9px}
+  .brand .dot{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+  .brand small{display:block;font-weight:400;font-size:11px;opacity:.85;letter-spacing:.3px}
+  .nav-cta{color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.5);
+    padding:7px 13px;border-radius:8px;white-space:nowrap}
+  .nav-cta:hover{background:rgba(255,255,255,.12)}
+  h1{font-size:27px;line-height:1.25;margin:26px 0 8px}
+  .lede{color:var(--slate);font-size:16px;margin-bottom:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(15,30,46,.05)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;font-weight:600;color:var(--slate);margin-bottom:6px}
+  label .hint{font-weight:400;color:var(--mist);font-size:12px}
+  input,select{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:9px;
+    background:#fff;color:var(--ink);transition:border-color .15s}
+  input:focus,select:focus{outline:none;border-color:var(--teal)}
+  .field{margin-bottom:16px}
+  .prefix{position:relative}
+  .prefix span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mist);font-size:16px}
+  .prefix input{padding-left:26px}
+  .btn{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:13px 20px;font-size:16px;
+    font-weight:600;cursor:pointer;width:100%;transition:background .15s}
+  .btn:hover{background:var(--teal-dk)}
+  .result{display:none;margin-top:4px}
+  .result.show{display:block}
+  .headline{font-size:15px;color:var(--slate);margin-bottom:4px}
+  .big{font-size:38px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+  .big.good{color:var(--good)} .big.warn{color:var(--warn)} .big.bad{color:var(--bad)}
+  .sub{color:var(--slate);font-size:14px;margin-top:6px}
+  .rowline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .rowline:last-child{border-bottom:none}
+  .rowline b{font-weight:700}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+  .pill.good{background:#e3f5ee;color:var(--good)} .pill.warn{background:#fbeadb;color:var(--warn)}
+  .pill.bad{background:#fbe6e3;color:var(--bad)}
+  .note{background:#f0f6f7;border-left:3px solid var(--teal);padding:12px 14px;border-radius:0 8px 8px 0;
+    font-size:14px;color:var(--slate);margin-top:14px}
+  .optional{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  h2{font-size:20px;margin:6px 0 12px}
+  h3{font-size:16px;margin:18px 0 6px}
+  .prose p{color:var(--slate);font-size:15px;margin-bottom:12px}
+  .prose ul{color:var(--slate);font-size:15px;margin:0 0 12px 20px}
+  .prose li{margin-bottom:6px}
+  table.pct{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  table.pct th,table.pct td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  table.pct th{color:var(--slate);font-weight:600;background:#f7fafb}
+  .disclaimer{font-size:13px;color:var(--mist);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:16px;margin-bottom:24px}
+  footer.site{background:var(--ink);color:#c4d2de;padding:28px 0;font-size:14px}
+  footer.site a{color:#fff;font-weight:600}
+  footer.site .wrap{display:flex;flex-direction:column;gap:8px}
+  .src{font-size:12px;color:var(--mist);margin-top:2px}
+  .src a{color:var(--slate)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="https://theinsurance.guide" target="_blank" rel="noopener">
+      <span class="dot"></span>
+      <span>TheInsurance.Guide<small>Clear answers on US health insurance</small></span>
+    </a>
+    <a class="nav-cta" href="https://theinsurance.guide" target="_blank" rel="noopener">More free tools &amp; guides →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>2026 ACA Subsidy Calculator: <em>Am I Overpaying?</em></h1>
+  <p class="lede">Estimate your 2026 Marketplace premium tax credit (subsidy) in seconds — using the official
+    IRS 2026 applicable-percentage table and the 2025 federal poverty guidelines. Free, no sign-up, nothing stored.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="income">Estimated 2026 household income <span class="hint">(MAGI, before tax)</span></label>
+        <div class="prefix"><span>$</span><input id="income" type="text" inputmode="numeric" placeholder="45,000" /></div>
+      </div>
+      <div class="field">
+        <label for="size">Household size <span class="hint">(you + tax dependents)</span></label>
+        <input id="size" type="number" min="1" max="15" value="1" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="region">State region <span class="hint">(poverty guidelines differ)</span></label>
+      <select id="region">
+        <option value="us">48 contiguous states &amp; DC</option>
+        <option value="ak">Alaska</option>
+        <option value="hi">Hawaii</option>
+      </select>
+    </div>
+
+    <div class="optional" style="margin-top:0;border-top:none;padding-top:0">
+      <label for="slcsp">Your area's benchmark Silver premium <span class="hint">(optional — the 2nd-lowest-cost Silver plan / month)</span></label>
+      <div class="prefix" style="max-width:220px"><span>$</span><input id="slcsp" type="text" inputmode="numeric" placeholder="e.g. 620" /></div>
+      <p class="src" style="margin-top:6px">Don't know it? Leave blank — we'll still show your expected contribution.
+        You can look up your benchmark on <a href="https://www.healthcare.gov" target="_blank" rel="noopener">HealthCare.gov</a>.</p>
+    </div>
+
+    <button class="btn" id="calc" style="margin-top:6px">Calculate my 2026 subsidy →</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <div class="card prose">
+    <h2>How this calculator works</h2>
+    <p>Your premium tax credit is built on one idea: the government caps what you're expected to pay
+      for a <b>benchmark Silver plan</b> at a set percentage of your income. Anything above that cap is
+      covered by your subsidy.</p>
+    <ul>
+      <li>We compare your income to the <b>2025 federal poverty level (FPL)</b> for your household size — those are the figures used for <b>2026 coverage</b>.</li>
+      <li>Your <b>FPL percentage</b> sets your <b>expected contribution</b> using the IRS 2026 applicable-percentage table below.</li>
+      <li><b>Subsidy = benchmark Silver premium − your expected contribution</b> (never below $0).</li>
+    </ul>
+
+    <h3>2026 applicable-percentage table (IRS Rev. Proc. 2025-25)</h3>
+    <table class="pct">
+      <tr><th>Income (% of FPL)</th><th>Expected contribution</th></tr>
+      <tr><td>Under 133%</td><td>2.10%</td></tr>
+      <tr><td>133% – 150%</td><td>3.14% → 4.19%</td></tr>
+      <tr><td>150% – 200%</td><td>4.19% → 6.60%</td></tr>
+      <tr><td>200% – 250%</td><td>6.60% → 8.44%</td></tr>
+      <tr><td>250% – 300%</td><td>8.44% → 9.96%</td></tr>
+      <tr><td>300% – 400%</td><td>9.96%</td></tr>
+      <tr><td>Over 400%</td><td>No subsidy — the "subsidy cliff" returned in 2026</td></tr>
+    </table>
+    <p class="src">The enhanced subsidies from the Inflation Reduction Act expired December 31, 2025.
+      For 2026, the 400% FPL cliff is back and there is no premium tax credit above 400% FPL unless Congress acts.</p>
+
+    <h3>Want the full picture?</h3>
+    <p>This tool estimates one thing — your premium subsidy. For how deductibles, coinsurance, metal tiers,
+      and out-of-pocket maximums fit together, read the plain-English explainers at
+      <a href="https://theinsurance.guide" target="_blank" rel="noopener">TheInsurance.Guide</a>.</p>
+  </div>
+
+  <div class="disclaimer">
+    <b>Disclaimer.</b> This is an educational estimate, not tax, legal, or insurance advice, and not an official
+    eligibility determination. Actual premium tax credits depend on your final Modified Adjusted Gross Income,
+    your exact benchmark Silver plan, family composition, and current law (which may change if Congress extends
+    the enhanced credits). Always confirm your subsidy and enroll through
+    <a href="https://www.healthcare.gov" target="_blank" rel="noopener">HealthCare.gov</a> or your state Marketplace.
+    Built by <a href="https://theinsurance.guide" target="_blank" rel="noopener">TheInsurance.Guide</a>.
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>A free, open-source tool from <a href="https://theinsurance.guide" target="_blank" rel="noopener">TheInsurance.Guide</a> — clear answers on US health insurance.</div>
+    <div class="src" style="color:#8da5b8">
+      Sources: HHS 2025 Poverty Guidelines · IRS Rev. Proc. 2025-25 (2026 applicable percentages) · 26 U.S.C. §36B.
+      Open source on <a href="https://github.com/spotclips/aca-subsidy-calculator" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </div>
+</footer>
+
+<script>
+// 2025 federal poverty guidelines (used for 2026 coverage). base = 1-person, incr = each additional person.
+var FPL = {
+  us: { base: 15650, incr: 5500 },
+  ak: { base: 19550, incr: 6880 },
+  hi: { base: 17990, incr: 6320 }
+};
+// 2026 applicable-percentage table (IRS Rev. Proc. 2025-25). [lowFPL, highFPL, lowPct, highPct]
+var BRACKETS = [
+  [0,   133, 2.10, 2.10],
+  [133, 150, 3.14, 4.19],
+  [150, 200, 4.19, 6.60],
+  [200, 250, 6.60, 8.44],
+  [250, 300, 8.44, 9.96],
+  [300, 400, 9.96, 9.96]
+];
+function applicablePct(fplPct){
+  if (fplPct < 100) return null;      // below 100% FPL — not PTC eligible
+  if (fplPct > 400) return null;      // above 400% — subsidy cliff
+  var p = Math.min(fplPct, 400);
+  for (var i=0;i<BRACKETS.length;i++){
+    var b = BRACKETS[i];
+    if (p >= b[0] && p < b[1]) {
+      if (b[2] === b[3]) return b[3];
+      var frac = (p - b[0]) / (b[1] - b[0]);
+      return b[2] + frac * (b[3] - b[2]);
+    }
+  }
+  return 9.96; // exactly 400
+}
+function num(v){ return Number(String(v).replace(/[^0-9.]/g,'')) || 0; }
+function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+
+function run(){
+  var income = num(document.getElementById('income').value);
+  var size = Math.max(1, parseInt(document.getElementById('size').value,10) || 1);
+  var region = document.getElementById('region').value;
+  var slcspMonthly = num(document.getElementById('slcsp').value);
+  var el = document.getElementById('result');
+
+  if (!income){ el.className='result show'; el.innerHTML='<p class="sub">Enter your estimated 2026 income to see your result.</p>'; return; }
+
+  var f = FPL[region];
+  var fpl = f.base + (size - 1) * f.incr;
+  var fplPct = income / fpl * 100;
+  var pct = applicablePct(fplPct);
+  var html = '';
+
+  if (fplPct < 100){
+    html += '<span class="pill warn">Below 100% of the poverty level</span>';
+    html += '<div class="headline">Your income is about <b>'+Math.round(fplPct)+'%</b> of the 2025 poverty level ('+money(fpl)+' for a household of '+size+').</div>';
+    html += '<div class="note">Below 100% FPL you generally aren\'t eligible for a Marketplace premium tax credit. In states that expanded Medicaid you likely qualify for <b>Medicaid</b> instead. Check your options on <a href="https://www.healthcare.gov" target="_blank" rel="noopener">HealthCare.gov</a>.</div>';
+    el.className='result show'; el.innerHTML=html; return;
+  }
+  if (fplPct > 400){
+    html += '<span class="pill bad">Above the 400% subsidy cliff</span>';
+    html += '<div class="headline">Your income is about <b>'+Math.round(fplPct)+'%</b> of the 2025 poverty level ('+money(fpl)+' for a household of '+size+').</div>';
+    html += '<div class="big bad">$0 subsidy</div>';
+    html += '<div class="sub">For 2026 the enhanced credits expired, so there is <b>no premium tax credit above 400% FPL</b>. You\'d pay the full premium. Tips to lower it (HSA-eligible plans, income timing) are covered at <a href="https://theinsurance.guide" target="_blank" rel="noopener">TheInsurance.Guide</a>.</div>';
+    el.className='result show'; el.innerHTML=html; return;
+  }
+
+  var expectedAnnual = income * pct / 100;
+  var expectedMonthly = expectedAnnual / 12;
+
+  html += '<span class="pill good">Likely subsidy-eligible</span>';
+  html += '<div class="headline">Your income is about <b>'+Math.round(fplPct)+'%</b> of the 2025 poverty level, so you\'re expected to pay <b>'+pct.toFixed(2)+'%</b> of income toward a benchmark Silver plan.</div>';
+
+  if (slcspMonthly > 0){
+    var subsidyMonthly = Math.max(0, slcspMonthly - expectedMonthly);
+    html += '<div class="big good">'+money(subsidyMonthly)+'/mo</div>';
+    html += '<div class="sub">estimated premium tax credit &nbsp;·&nbsp; '+money(subsidyMonthly*12)+' per year</div>';
+    html += '<div style="margin-top:16px">';
+    html += '<div class="rowline"><span>Benchmark Silver premium</span><b>'+money(slcspMonthly)+'/mo</b></div>';
+    html += '<div class="rowline"><span>Your expected contribution ('+pct.toFixed(2)+'%)</span><b>'+money(expectedMonthly)+'/mo</b></div>';
+    html += '<div class="rowline"><span>Estimated subsidy</span><b style="color:var(--good)">'+money(subsidyMonthly)+'/mo</b></div>';
+    html += '</div>';
+    if (subsidyMonthly === 0){
+      html += '<div class="note">Your benchmark premium is at or below your expected contribution, so no credit applies at this income — but a cheaper plan could still cost you less.</div>';
+    }
+  } else {
+    html += '<div class="big good">'+money(expectedMonthly)+'/mo</div>';
+    html += '<div class="sub">your expected contribution toward a benchmark Silver plan &nbsp;·&nbsp; '+money(expectedAnnual)+' per year</div>';
+    html += '<div class="note">Any benchmark Silver premium <b>above '+money(expectedMonthly)+'/month</b> is covered by your premium tax credit. Add your area\'s benchmark premium above to see the exact subsidy dollar amount.</div>';
+  }
+
+  html += '<p class="src" style="margin-top:14px">Based on 2025 FPL of '+money(fpl)+' for a household of '+size+' ('+region.toUpperCase()+') and the 2026 IRS applicable-percentage table. Estimate only — verify on <a href="https://www.healthcare.gov" target="_blank" rel="noopener">HealthCare.gov</a>.</p>';
+  el.className='result show'; el.innerHTML=html;
+}
+document.getElementById('calc').addEventListener('click', run);
+['income','size','region','slcsp'].forEach(function(id){
+  document.getElementById(id).addEventListener('keydown', function(e){ if(e.key==='Enter') run(); });
+});
+</script>
+</body>
+</html>
